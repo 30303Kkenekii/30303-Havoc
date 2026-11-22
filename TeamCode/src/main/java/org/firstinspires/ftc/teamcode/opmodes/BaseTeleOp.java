@@ -307,7 +307,8 @@ public abstract class BaseTeleOp extends LinearOpMode {
         telemetry.addData("Flywheel", shooter.isFlywheelOn() ? "ON" : "OFF");
         telemetry.addData("Curve Base TPS", "%.0f TPS", baseCalculatedTps);
         telemetry.addData("Active TPS Trim", "%+.0f TPS", activeRpmTrim());
-        telemetry.addData("Final Target / Actual TPS", "%.0f / %.0f", shooter.getTargetVelocity(), shooter.getCurrentVelocity());
+        telemetry.addData("Final Target", "%.0f", shooter.getCurrentVelocity());
+        telemetry.addData("Actual TPS", "%.0f", shooter.getTargetVelocity());
 
         telemetry.addLine("--------------------------------");
         telemetry.addData("Turret Target / Actual", "%.1f° / %.1f°", turret.getTargetAngle(), turret.getCurrentAngle());
