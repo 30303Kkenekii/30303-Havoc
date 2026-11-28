@@ -20,6 +20,7 @@ import org.firstinspires.ftc.teamcode.subsystems.LEDIndicator;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ShotSolver;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.VisionSubsystem;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 public abstract class BaseTeleOp extends LinearOpMode {
@@ -49,6 +50,7 @@ public abstract class BaseTeleOp extends LinearOpMode {
     protected ShooterSubsystem shooter;
     protected TurretSubsystem turret;
     protected LEDIndicator led;
+    protected VisionSubsystem vision;
     protected ShotSolver shotSolver;
     private boolean wasAtSpeed = false;
     private boolean lastTouchpad = false;
@@ -99,6 +101,7 @@ public abstract class BaseTeleOp extends LinearOpMode {
         shooter = new ShooterSubsystem(hardwareMap);
         turret = new TurretSubsystem(hardwareMap);
         led = new LEDIndicator(hardwareMap);
+        vision = new VisionSubsystem(hardwareMap, alliance); // pivot UP, alliance tag pipeline
         shotSolver = new ShotSolver(intake, shooter);
 
         shooter.spinUp();
@@ -119,6 +122,7 @@ public abstract class BaseTeleOp extends LinearOpMode {
             updateRumble();
 
             intake.update(shotSolver.isShooting());
+            handleVision();
             shooter.update();
             turret.update();
             shotSolver.update();
@@ -128,6 +132,7 @@ public abstract class BaseTeleOp extends LinearOpMode {
 
         // Make sure everything is actually commanded off on exit
         gamepad1.stopRumble();
+        vision.stop();
         intake.stop();
         turret.stop();
         shooter.spinDown();
@@ -274,6 +279,13 @@ public abstract class BaseTeleOp extends LinearOpMode {
     // ==========================================
     // LED & TELEMETRY
     // ==========================================
+    /** Limelight points down only while actually intaking; up when idle and while shooting. */
+    private void handleVision() {
+        boolean intaking = intake.isIntaking() && !shotSolver.isShooting();
+        vision.setPivotDown(intaking);
+        vision.update();
+    }
+
     private void updateLED() {
         if (shotSolver.isShooting()) {
             led.setShooting();
@@ -307,8 +319,7 @@ public abstract class BaseTeleOp extends LinearOpMode {
         telemetry.addData("Flywheel", shooter.isFlywheelOn() ? "ON" : "OFF");
         telemetry.addData("Curve Base TPS", "%.0f TPS", baseCalculatedTps);
         telemetry.addData("Active TPS Trim", "%+.0f TPS", activeRpmTrim());
-        telemetry.addData("Final Target", "%.0f", shooter.getCurrentVelocity());
-        telemetry.addData("Actual TPS", "%.0f", shooter.getTargetVelocity());
+        telemetry.addData("Final Target / Actual TPS", "%.0f / %.0f", shooter.getTargetVelocity(), shooter.getCurrentVelocity());
 
         telemetry.addLine("--------------------------------");
         telemetry.addData("Turret Target / Actual", "%.1f° / %.1f°", turret.getTargetAngle(), turret.getCurrentAngle());
@@ -319,6 +330,13 @@ public abstract class BaseTeleOp extends LinearOpMode {
         }
 
         telemetry.addLine("--------------------------------");
+        telemetry.addData("Limelight", "%s, pipeline %d", vision.isPivotDown() ? "DOWN" : "UP", vision.getPipeline());
+        VisionSubsystem.Tag tag = vision.getBestTag();
+        if (tag != null) {
+            telemetry.addData("Tag", "ID %d, tx %.1f°, ty %.1f° (%d visible)", tag.id, tag.txDeg, tag.tyDeg, vision.getTags().size());
+        } else {
+            telemetry.addData("Tag", "none");
+        }
         telemetry.addData("Flower", intake.isFlowerDown() ? "DOWN" : "UP");
         telemetry.addData("Confirmed Full", intake.isConfirmedFull());
         telemetry.addData("Shooting State", shotSolver.getState());

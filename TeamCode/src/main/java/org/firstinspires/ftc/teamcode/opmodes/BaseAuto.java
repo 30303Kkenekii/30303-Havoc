@@ -18,6 +18,7 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.configurables.TurretConfig;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.VisionSubsystem;
 
 public abstract class BaseAuto extends LinearOpMode {
     protected final Alliance alliance;
@@ -26,6 +27,7 @@ public abstract class BaseAuto extends LinearOpMode {
     protected ShooterSubsystem shooter;
     protected IntakeSubsystem intake;
     protected TurretSubsystem turret;
+    protected VisionSubsystem vision;
 
     private int pathState = 0;
     private final ElapsedTime firingTimer = new ElapsedTime();
@@ -105,6 +107,7 @@ public abstract class BaseAuto extends LinearOpMode {
         shooter = new ShooterSubsystem(hardwareMap);
         intake = new IntakeSubsystem(hardwareMap);
         turret = new TurretSubsystem(hardwareMap);
+        vision = new VisionSubsystem(hardwareMap, alliance); // pivot UP, alliance tag pipeline
 
         TurretConfig.ENABLED = true;
         intake.setRaiseFlowerWhenFull(false); // Auto keeps the flower arm down
@@ -113,8 +116,11 @@ public abstract class BaseAuto extends LinearOpMode {
         intake.flowerUp();
         while (!isStarted() && !isStopRequested()) {
             intake.update(false);
+            vision.update();
             telemetry.addData("Alliance", alliance);
             telemetry.addLine("Auto Initialized. Flower Arm UP.");
+            VisionSubsystem.Tag initTag = vision.getBestTag();
+            telemetry.addData("Tag", initTag != null ? String.format("ID %d, tx %.1f°", initTag.id, initTag.txDeg) : "none");
             telemetry.update();
         }
 
@@ -128,6 +134,8 @@ public abstract class BaseAuto extends LinearOpMode {
 
             updateAimAndFlywheel();
             intake.update(isFeeding);
+            vision.setPivotDown(intake.isIntaking() && !isFeeding);
+            vision.update();
             shooter.update();
             turret.update();
 
@@ -138,11 +146,14 @@ public abstract class BaseAuto extends LinearOpMode {
             telemetry.addData("Robot Pose", "X: %.1f, Y: %.1f, H: %.1f°",
                     follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()));
             telemetry.addData("Turret Angle", "%.1f°", turret.getCurrentAngle());
+            VisionSubsystem.Tag tag = vision.getBestTag();
+            telemetry.addData("Tag", tag != null ? String.format("ID %d, tx %.1f°", tag.id, tag.txDeg) : "none");
             telemetry.update();
         }
 
         PoseStorage.setPose(follower.pose());
 
+        vision.stop();
         turret.stop();
         shooter.spinDown();
         intake.stop();
