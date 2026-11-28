@@ -7,8 +7,8 @@ public class VisionConfig {
 
     // --- Limelight Pivot Servo Positions ---
     // PLACEHOLDERS: set these on the robot (carefully!) before running anything with vision enabled.
-    public static double PIVOT_UP = 0.50;    // Tag-detection pose (not intaking, and while shooting)
-    public static double PIVOT_DOWN = 0.20;  // Ball-detection pose (while intaking)
+    public static double PIVOT_UP = 0.4;    // Tag-detection pose (not intaking, and while shooting)
+    public static double PIVOT_DOWN = 0.58;  // Ball-detection pose (while intaking)
 
     // After the pivot moves or the pipeline switches, ignore detections for this long
     // (the camera is still moving / the old pipeline's last frame may still be coming in).

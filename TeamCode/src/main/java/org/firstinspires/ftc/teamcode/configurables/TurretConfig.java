@@ -23,10 +23,10 @@ public class TurretConfig {
     public static boolean INVERT_RIGHT = true;
 
     // --- Closed Loop PID & Friction ---
-    public static double kP = .0088;
+    public static double kP = 0.0053;
     public static double kI = 0;
     public static double kD = 0;
-    public static double kS = .085;
+    public static double kS = 0.077;
     public static double DEADBAND_DEG = 1.5;
     public static double MAX_POWER = 1.00;
 
