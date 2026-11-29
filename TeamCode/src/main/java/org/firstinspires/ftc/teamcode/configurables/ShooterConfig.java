@@ -19,12 +19,12 @@ public class ShooterConfig {
     public static double ABS_MAX_TPS = 3000.0;
 
     // --- 4th-Degree Polynomial Coefficients ---
-    // y = -0.00065959x^4 + 0.168091x^3 - 15.5185x^2 + 622.75902x - 7111.16613
-    public static double COEFF_A = -0.00065959;
-    public static double COEFF_B = 0.168091;
-    public static double COEFF_C = -15.5185;
-    public static double COEFF_D = 622.75902;
-    public static double COEFF_E = -7111.16613;
+    // y=0.0000472082x^4-0.0147509x^3+1.73712x^2-81.98349x+3385.65029
+    public static double COEFF_A = 0.0000282439;
+    public static double COEFF_B = -0.00931297;
+    public static double COEFF_C = 1.17278;
+    public static double COEFF_D = -57.1495;
+    public static double COEFF_E = 3001.82374;
 
     // --- Tuned Velocity PIDF Coefficients ---
     public static double P = 25.0;
