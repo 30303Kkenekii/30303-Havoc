@@ -26,6 +26,7 @@ public class AutoConfig {
     public static double INTAKE_TIMEOUT_2 = 3.5;    // Second intake leg
 
     public static double MAX_PATH_SPEED = 1.00;     // Foresight max path speed (1.00 = 100%)
+    public static double SLOWDOWN_PATH_SPEED = 0.60; // Paths named "slowdown" (fraction of max path speed)
 
     // ==========================================
     // 2. BLUE ALLIANCE TRIMS
