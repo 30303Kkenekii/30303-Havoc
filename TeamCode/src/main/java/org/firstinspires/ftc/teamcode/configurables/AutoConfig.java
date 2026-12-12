@@ -28,6 +28,27 @@ public class AutoConfig {
     public static double MAX_PATH_SPEED = 1.00;     // Foresight max path speed (1.00 = 100%)
     public static double SLOWDOWN_PATH_SPEED = 0.60; // Paths named "slowdown" (fraction of max path speed)
 
+    // --- First shot ---
+    // false = the preload volley fires after FIRST_SHOT_DELAY without waiting for flywheel RPM.
+    // true  = it waits for RPM (or the timeout) like every other volley.
+    public static boolean FIRST_SHOT_WAITS_FOR_RPM = false;
+    public static double FIRST_SHOT_DELAY = 0.30;   // Small pause so the turret can point (used when not waiting for RPM)
+
+    // --- Flower jogging (back and forth between intakeFlower <-> jogFlower, and flower 2) ---
+    // Each flower uses INTAKE_TIMEOUT_1 / INTAKE_TIMEOUT_2 above as its total time limit.
+    public static double JOG_CYCLE_SEC = 0.30;      // Time on each leg before switching to the other point
+
+    // --- Final slowdown jog (intakeSlowdownJog <-> point 3 in lower in Y), own timer + cycle ---
+    public static double SLOWDOWN_JOG_CYCLE_SEC = 0.30;
+    public static double SLOWDOWN_JOG_TIMEOUT = 3.0;
+
+    // --- Last volley (reassurance) ---
+    public static boolean REQUIRE_HIVE_FOR_LAST_VOLLEY = true; // true = skip shooting if no hive tag is seen
+    public static double HIVE_CHECK_SEC = 0.30;                // How long to look for the tag after arriving
+
+    // --- Finish ---
+    public static boolean RUN_PARTNER_PUSH = true;  // Run setUpPartnerPush + partnerpushslowdown after the last volley
+
     // ==========================================
     // 2. BLUE ALLIANCE TRIMS
     // ==========================================

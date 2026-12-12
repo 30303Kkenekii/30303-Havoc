@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes;
+package org.firstinspires.ftc.teamcode.tuners;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
@@ -26,7 +26,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
  * Paths named "slowdown" run at AutoConfig.SLOWDOWN_PATH_SPEED, everything else at MAX_PATH_SPEED.
  */
 @Autonomous(name = "AutoPath Stepper", group = "Tuners")
-public class AutoPath extends LinearOpMode {
+public class AutoPathStepper extends LinearOpMode {
 
     private static final String[] STEP_NAMES = {
             "start",

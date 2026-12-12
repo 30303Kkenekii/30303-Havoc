@@ -122,6 +122,7 @@ public abstract class BaseTeleOp extends LinearOpMode {
             updateRumble();
 
             intake.update(shotSolver.isShooting());
+            applyJamClear();
             handleVision();
             shooter.update();
             turret.update();
@@ -268,6 +269,18 @@ public abstract class BaseTeleOp extends LinearOpMode {
         }
     }
 
+    /**
+     * Hold A = anti-jam: the intake keeps running even when the beam break says full, and the gate
+     * stays closed (the recovery sequence still runs). Release A and everything behaves as before:
+     * the recovery delay finishes and the intake resumes, with the normal full-intake logic.
+     * Runs AFTER intake.update() so the beam-break auto-stop can't override it.
+     */
+    private void applyJamClear() {
+        if (gamepad1.a && !shotSolver.isShooting()) {
+            intake.intake();
+        }
+    }
+
     private void handleFlower() {
         boolean touchpad = gamepad1.touchpad;
         if (touchpad && !lastTouchpad) {
@@ -339,6 +352,7 @@ public abstract class BaseTeleOp extends LinearOpMode {
         }
         telemetry.addData("Flower", intake.isFlowerDown() ? "DOWN" : "UP");
         telemetry.addData("Confirmed Full", intake.isConfirmedFull());
+        telemetry.addData("Jam Clear (hold A)", gamepad1.a);
         telemetry.addData("Shooting State", shotSolver.getState());
         telemetry.update();
     }
